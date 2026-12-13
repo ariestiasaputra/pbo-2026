@@ -1,36 +1,74 @@
 <?php
 
-class Produk {
+namespace Pbo\Marketplace;
 
-    public string $kode;
-    public string $nama;
-    public int $harga;
-    public int $stok;
+trait Produk {
 
+    //property
+    private string $kode;
+    private string $nama;
+    private int $harga;
+    private int $stok;
+
+    //constant
     public const PAJAK = 0.11;
+    
+    public function __construct() {
 
-    // Constructor: dipanggil otomatis saat objek dibuat
-    public function __construct($kode, $nama, $harga, $stok) {
-        $this->kode  = $kode;
-        $this->nama  = $nama;
+    }
+    // setter pasang inputannya
+    public function setKode($kode){
+        $this->kode = $kode;
+        return $this;
+    }
+
+    public function setNama($nama){
+        $this->nama = $nama;
+        return $this;
+    }
+
+    public function setHarga($harga){
+        if($harga <= 0) {
+            echo "harga tidak boleh 0";
+            exit();
+        }
+    
         $this->harga = $harga;
-        $this->stok  = $stok;
+        return $this;
+    }
 
+    public function setStok($stok){
+        if($stok <= 0) {
+            echo "stok tidak boleh 0";
+            exit();
+        }
+        $this->stok = $stok;
+        return $this;
+    }
+
+    //getter mengambil 
+    public function getKode(){
+        return $this->kode;
+
+    }
+
+    public function getNama(){
+        return $this->nama;
+        
+    }
+    public function getHarga(){
+        return $this->harga;
+        
+    }
+    public function getStok(){
+        return $this->stok;
+        
     }
     public function pajak() {
-        return self::PAJAK * 100;
+        return self::PAJAK * 100; // 11%
     }
-
+    
     public function total() {
         return $this->harga + ($this->harga * self::PAJAK);
     }
 }
-
-// Objek dibuat dengan mengirim data langsung ke constructor
-$produk = new Produk('P0001', 'Laptop', 10000000, 5);
-
-echo "Produk: " . $produk->nama . "<br/>";
-echo "Harga: Rp" . $produk->harga . "<br/>";
-echo "Stok: " . $produk->stok . "<br/>";
-echo "Pajak: " . $produk->pajak() . "%<br/><br/>";
-echo "Total harga setelah pajak: Rp" . $produk->total() . "<br/>";
